@@ -1,16 +1,14 @@
 import "./globals.css";
-import { Inter } from "next/font/google";
-import Script from "next/script";
-import CookieBanner from "./components/CookieBanner";
-import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
+import "@fontsource-variable/space-grotesk/index.css";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
+import ExperienceShell from "./components/experience/ExperienceShell";
+import { getRequestLanguage } from "./lib/locale";
 
-const inter = Inter({ subsets: ["latin"] });
-
-export const metadata = {
-  title: "Christian Fryksten | Fullstack Developer Portfolio",
+const baseMetadata = {
+  title: "Christian Fryksten | System Developer & IT Specialist",
   description:
-    "Explore Christian's portfolio with projects built using React, Next.js, MongoDB, Node.js and more.",
+    "Christian Fryksten is an IT specialist and system developer working with Java, modern web technology and experimental projects.",
   metadataBase: new URL("https://fryksten.dev"),
   keywords: [
     "Christian Fryksten",
@@ -37,7 +35,7 @@ export const metadata = {
     canonical: "https://fryksten.dev/",
   },
   openGraph: {
-    title: "Christian Fryksten | Fullstack Developer",
+    title: "Christian Fryksten | System Developer",
     description:
       "Showcasing fullstack development projects using modern web technologies like React, Next.js, and Node.js.",
     url: "https://fryksten.dev/",
@@ -61,13 +59,26 @@ export const metadata = {
   },
 };
 
-export default function RootLayout({ children }) {
+export async function generateMetadata() {
+  const language = await getRequestLanguage();
+  if (language === "en") return baseMetadata;
+  const description = "Christian Fryksten är IT-specialist och systemutvecklare med fokus på Java, moderna webbtekniker och experimentella projekt.";
+  return {
+    ...baseMetadata,
+    title: "Christian Fryksten | Systemutvecklare och IT-specialist",
+    description,
+    openGraph: { ...baseMetadata.openGraph, title: "Christian Fryksten | Systemutvecklare", description },
+    twitter: { ...baseMetadata.twitter, title: "Christian Fryksten | Portfolio", description },
+  };
+}
+
+export default async function RootLayout({ children }) {
+  const language = await getRequestLanguage();
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={language} suppressHydrationWarning>
       <head>
         <link rel="icon" href="/favicon1.ico" type="image/ico" />
-        <meta name="theme-color" content="#121212" />
-        <meta name="robots" content="index, follow" />
+        <meta name="theme-color" content="#0c1016" />
 
         <script
           type="application/ld+json"
@@ -77,58 +88,22 @@ export default function RootLayout({ children }) {
               "@type": "Person",
               name: "Christian Fryksten",
               url: "https://fryksten.dev",
-              jobTitle: "Fullstack Developer",
+              jobTitle: "IT Specialist and System Developer",
               sameAs: [
                 "https://github.com/EmpyreanMist",
                 "https://www.linkedin.com/in/christian-fryksten",
               ],
               worksFor: {
                 "@type": "Organization",
-                name: "Independent",
+                name: "Tullverket",
               },
             }),
           }}
         />
-
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function () {
-                try {
-                  const theme = localStorage.getItem("theme");
-                  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-                  if (theme === "dark" || (!theme && prefersDark)) {
-                    document.documentElement.classList.add("dark");
-                  } else {
-                    document.documentElement.classList.remove("dark");
-                  }
-                } catch (_) {}
-              })();
-            `,
-          }}
-        />
-
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-SFCC2X5GY0"
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-SFCC2X5GY0');
-          `}
-        </Script>
       </head>
 
-      <body
-        className={`${inter.className} bg-white text-black dark:bg-black dark:text-white transition-colors duration-300`}
-      >
-        <Navbar />
-        {children}
-        <CookieBanner />
-        <Footer />
+      <body>
+        <ExperienceShell initialLanguage={language}>{children}</ExperienceShell>
       </body>
     </html>
   );

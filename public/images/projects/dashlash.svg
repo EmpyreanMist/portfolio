@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Dashlash / PHASEBREAK</title>
+  <desc id="desc">Abstract illustration of a rift in a game world</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#191a2b"/><stop offset="1" stop-color="#0c121a"/></linearGradient>
+    <radialGradient id="rift"><stop stop-color="#f2c2bb" stop-opacity=".85"/><stop offset=".22" stop-color="#a579b7" stop-opacity=".42"/><stop offset="1" stop-color="#a579b7" stop-opacity="0"/></radialGradient>
+    <linearGradient id="land" x2="0" y2="1"><stop stop-color="#37394a"/><stop offset="1" stop-color="#101720"/></linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <circle cx="625" cy="330" r="330" fill="url(#rift)"/>
+  <path d="m0 530 145-90 115 45 150-156 117 100 150-145 133 145 105-67 165 102v336H0Z" fill="url(#land)"/>
+  <path d="m0 618 160-74 145 50 155-80 130 64 155-107 140 92 120-63 195 101v199H0Z" fill="#171f29"/>
+  <path d="m638 61-52 215 54-20-86 230 107-160-54 3 93-268" fill="#ffe1cf" fill-opacity=".92"/>
+  <path d="m638 61-52 215 54-20-86 230 107-160-54 3 93-268" fill="none" stroke="#f4b8ce" stroke-width="10" stroke-opacity=".33"/>
+  <path d="M0 656Q280 607 450 644t333-14q210-52 417 39" fill="none" stroke="#a783a2" stroke-opacity=".4" stroke-width="3"/>
+  <text x="70" y="713" fill="#f2e6e4" font-family="Arial,sans-serif" font-size="67" font-weight="700" letter-spacing="-3">PHASEBREAK</text>
+  <text x="74" y="749" fill="#c6acb8" font-family="monospace" font-size="15" letter-spacing="5">DASHLASH / UNITY ACTION RPG</text>
+</svg>
