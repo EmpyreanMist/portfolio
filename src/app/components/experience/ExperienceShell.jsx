@@ -15,9 +15,11 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function ExperienceShell({ children, initialLanguage }) {
   const pathname = usePathname();
+  const isLabs = pathname === "/labs";
   const [canRenderCore, setCanRenderCore] = useState(false);
 
   useEffect(() => {
+    if (isLabs) return;
     const desktop = window.matchMedia("(min-width: 768px)");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let lenis;
@@ -51,9 +53,10 @@ export default function ExperienceShell({ children, initialLanguage }) {
       stop();
       gsap.ticker.lagSmoothing(500, 33);
     };
-  }, []);
+  }, [isLabs]);
 
   useEffect(() => {
+    if (isLabs) return;
     let idle;
     const supported = (() => {
       try {
@@ -72,7 +75,7 @@ export default function ExperienceShell({ children, initialLanguage }) {
       if (window.cancelIdleCallback) cancelIdleCallback(idle);
       else clearTimeout(idle);
     };
-  }, []);
+  }, [isLabs]);
 
   useEffect(() => {
     window.dispatchEvent(
@@ -86,15 +89,15 @@ export default function ExperienceShell({ children, initialLanguage }) {
   return (
     <>
       <div className="site-atmosphere" aria-hidden="true" />
-      <div
+      {!isLabs && <div
         className={`core-fallback ${canRenderCore ? "core-fallback--hidden" : ""}`}
         aria-hidden="true"
       >
         <span />
         <span />
         <span />
-      </div>
-      {canRenderCore && <KineticCore />}
+      </div>}
+      {!isLabs && canRenderCore && <KineticCore />}
       <LanguageProvider initialLanguage={initialLanguage}>
         <SiteNav />
         {children}

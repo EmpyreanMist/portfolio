@@ -1581,7 +1581,7 @@ em {
 .experiment-heading .eyebrow {
   grid-column: 1/-1;
 }
-.experiment-heading h2 {
+.experiment-heading h3 {
   font-size: clamp(65px, 8vw, 135px);
   letter-spacing: -0.075em;
   line-height: 0.9;
@@ -1892,7 +1892,7 @@ em {
   .experiment-heading {
     margin-bottom: 45px;
   }
-  .experiment-heading h2 {
+  .experiment-heading h3 {
     font-size: clamp(54px, 11vw, 85px);
   }
   .experiment-heading p {
@@ -1985,6 +1985,291 @@ em {
 .magnetic-wrap {
   display: inline-flex;
   will-change: transform;
+}
+
+/* Labs keeps the site's typography and palette, with a quiet reading layout. */
+.labs-page {
+  position: relative;
+  z-index: 1;
+  background: var(--bg);
+}
+.labs-container {
+  width: min(100% - var(--pad) * 2, 1180px);
+  margin-inline: auto;
+}
+.labs-intro {
+  padding-block: clamp(145px, 13vw, 190px) 65px;
+}
+.labs-intro h1 {
+  font-size: clamp(40px, 5.2vw, 74px);
+  line-height: 1.06;
+  letter-spacing: -0.06em;
+  font-weight: 500;
+  margin: 30px 0;
+}
+.labs-intro h1 span {
+  color: var(--cyan);
+}
+.labs-intro-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+.labs-intro-bottom p,
+.labs-project-intro {
+  max-width: 700px;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 0;
+}
+.labs-link {
+  flex-shrink: 0;
+  font: 500 11px/1.5 "IBM Plex Mono", monospace;
+  letter-spacing: 0.06em;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.labs-link span {
+  margin-left: 16px;
+  color: var(--cyan);
+}
+.labs-project {
+  border-top: 1px solid var(--line);
+  padding-top: 50px;
+}
+.labs-project-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.labs-project h2 {
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+  margin: 20px 0 24px;
+}
+.labs-project h2 span {
+  color: var(--cyan);
+}
+.labs-project-meta,
+.labs-tags {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  color: var(--muted);
+  font: 400 11px/1.6 "IBM Plex Mono", monospace;
+}
+.labs-project-meta {
+  display: grid;
+  gap: 8px;
+  border-left: 1px solid var(--line);
+  padding-left: 24px;
+}
+.labs-index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 32px;
+  margin-block: 36px 10px;
+}
+.labs-index a {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.labs-index a > span:last-child {
+  margin-left: auto;
+  color: var(--muted);
+}
+.labs-number {
+  font: 400 12px/1.5 "IBM Plex Mono", monospace;
+  color: var(--cyan);
+}
+.labs-index a:hover,
+.labs-link:hover {
+  color: var(--cyan);
+}
+.labs-case {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: clamp(32px, 7vw, 100px);
+  border-top: 1px solid var(--line);
+  padding-block: 52px;
+  scroll-margin-top: 24px;
+}
+.labs-case:first-child {
+  border-top: 0;
+}
+.labs-case h3 {
+  font-size: clamp(25px, 2.7vw, 36px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  max-width: 390px;
+  margin: 16px 0 24px;
+}
+.labs-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.labs-tags li {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 4px 8px;
+}
+.labs-case-detail {
+  margin: 0;
+  display: grid;
+  gap: 24px;
+}
+.labs-case-detail dt {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+.labs-case-detail dd {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+.labs-result {
+  border-left: 2px solid #547985;
+  padding-left: 18px;
+}
+.labs-result dt {
+  color: var(--cyan);
+}
+.labs-takeaway {
+  background: var(--bg-2);
+  padding: clamp(24px, 4vw, 48px);
+  margin-block: 4px 64px;
+  border-radius: 6px;
+}
+.labs-takeaway h3,
+.labs-experiments h2 {
+  font-size: clamp(25px, 2.7vw, 36px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  margin: 18px 0;
+}
+.labs-takeaway > p:last-child,
+.labs-experiments-heading p {
+  max-width: 760px;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--muted);
+  margin-bottom: 0;
+}
+.labs-experiments {
+  border-top: 1px solid var(--line);
+  padding-block: 44px 70px;
+}
+.labs-experiments-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+}
+.labs-experiments-heading p {
+  max-width: 570px;
+}
+.labs-experiments-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  gap: 24px;
+  font-size: 14px;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  padding: 16px 20px;
+}
+.labs-experiments-toggle:hover {
+  border-color: var(--cyan);
+}
+.labs-experiments-toggle span {
+  color: var(--cyan);
+}
+.labs-experiments .experiment-section {
+  padding: 48px 0;
+}
+.labs-experiments .experiment-heading {
+  margin-bottom: 28px;
+  grid-template-columns: 1fr 1fr;
+}
+.labs-experiments .experiment-heading h3 {
+  font-size: clamp(32px, 4vw, 50px);
+  line-height: 1.05;
+}
+.labs-experiments .experiment-stage,
+.labs-experiments .interaction-zone,
+.labs-experiments .generative-stage {
+  height: 360px;
+  min-height: 0;
+}
+.labs-personal-metric {
+  padding-top: 40px;
+}
+.labs-personal-metric .personal-metric {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.labs-personal-metric .personal-metric p {
+  font-size: 25px;
+}
+@media (max-width: 767px) {
+  .labs-intro {
+    padding-bottom: 42px;
+  }
+  .labs-intro h1 {
+    font-size: clamp(34px, 7.7vw, 58px);
+  }
+  .labs-intro-bottom,
+  .labs-project-heading,
+  .labs-experiments-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .labs-intro-bottom p,
+  .labs-project-intro {
+    font-size: 16px;
+  }
+  .labs-project-heading {
+    gap: 0;
+  }
+  .labs-project-meta {
+    margin-bottom: 24px;
+    font-size: 10px;
+  }
+  .labs-index,
+  .labs-case,
+  .labs-experiments .experiment-heading {
+    grid-template-columns: 1fr;
+  }
+  .labs-case {
+    gap: 28px;
+    padding-block: 36px;
+  }
+  .labs-case h3 {
+    max-width: none;
+  }
+  .labs-experiments-toggle {
+    width: 100%;
+  }
+  .labs-takeaway {
+    margin-bottom: 44px;
+  }
 }
 .home-page,
 .playground-page {

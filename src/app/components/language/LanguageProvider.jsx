@@ -13,7 +13,7 @@ export function LanguageProvider({ children, initialLanguage }) {
   useEffect(() => {
     document.documentElement.lang = language;
     document.title = pathname === "/labs"
-      ? `${language === "sv" ? "Lekplats" : "Playground"} | Christian Fryksten`
+      ? "Labs | Christian Fryksten"
       : `Christian Fryksten | ${language === "sv" ? "Systemutvecklare och IT-specialist" : "System Developer & IT Specialist"}`;
     const frame = requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
     return () => cancelAnimationFrame(frame);

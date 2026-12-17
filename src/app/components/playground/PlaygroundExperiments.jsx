@@ -1,7 +1,6 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { reducedMotion } from "../../lib/motion";
 import { useLanguage } from "../language/LanguageProvider";
@@ -206,7 +205,7 @@ function PersonalMetric() {
 }
 
 export default function PlaygroundExperiments() {
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
   const [intensity, setIntensity] = useState(1.2);
   const [seed, setSeed] = useState(29471);
   const [webgl, setWebgl] = useState(false);
@@ -223,9 +222,6 @@ export default function PlaygroundExperiments() {
     } catch {
       setWebgl(false);
     }
-    window.dispatchEvent(
-      new CustomEvent("core:stage", { detail: { stage: "playground" } }),
-    );
   }, []);
   useEffect(() => {
     if (!shaderStage.current) return;
@@ -241,26 +237,14 @@ export default function PlaygroundExperiments() {
   }, []);
   return (
     <>
-      <section className="playground-hero section-shell">
-        <span className="eyebrow">CF / {language === "sv" ? "EXPERIMENT" : "EXPERIMENTS"} / 001–003</span>
-        <h1>
-          {language === "sv" ? <>LEK<span>PLATS.</span></> : <>PLAY<span>GROUND.</span></>}
-        </h1>
-        <div>
-          <p>
-            {t.playground[1]}
-          </p>
-          <span>{t.playground[2]} ↓</span>
-        </div>
-      </section>
       <section className="experiment-section section-shell">
         <div className="experiment-heading">
           <span className="eyebrow">01 / {t.playground[3]}</span>
-          <h2>
+          <h3>
             {t.playground[4]}
             <br />
             <em>{t.playground[5]}</em>
-          </h2>
+          </h3>
           <p>
             {t.playground[6]}
           </p>
@@ -312,11 +296,11 @@ export default function PlaygroundExperiments() {
       <section className="experiment-section section-shell">
         <div className="experiment-heading">
           <span className="eyebrow">02 / {t.playground[7]}</span>
-          <h2>
+          <h3>
             {t.playground[8]}
             <br />
             <em>{t.playground[9]}</em>
-          </h2>
+          </h3>
           <p>
             {t.playground[10]}
           </p>
@@ -326,11 +310,11 @@ export default function PlaygroundExperiments() {
       <section className="experiment-section section-shell">
         <div className="experiment-heading">
           <span className="eyebrow">03 / {t.playground[11]}</span>
-          <h2>
+          <h3>
             {t.playground[12]}
             <br />
             <em>{t.playground[13]}</em>
-          </h2>
+          </h3>
           <p>
             {t.playground[14]}
           </p>
@@ -352,19 +336,7 @@ export default function PlaygroundExperiments() {
           </div>
         </div>
       </section>
-      <section className="playground-outro section-shell">
-        <PersonalMetric />
-        <div className="playground-back">
-          <p>{t.playground[28]}</p>
-          <Link href="/">{t.playground[29]} ↖</Link>
-        </div>
-      </section>
-      <footer className="site-footer">
-        <span>© {new Date().getFullYear()} CHRISTIAN FRYKSTEN</span>
-        <span>{t.playground[30]}</span>
-        <Link href="/cookies">{language === "sv" ? "KAKOR" : "COOKIES"}</Link>
-        <Link href="/">{t.playground[29]} ↖</Link>
-      </footer>
+      <div className="labs-personal-metric"><PersonalMetric /></div>
     </>
   );
 }
