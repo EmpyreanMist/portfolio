@@ -1,6 +1,27 @@
 export const featuredProjects = [
   {
     number: "01",
+    title: "Mesh to Form",
+    type: {
+      en: "Interactive 3D viewer",
+      sv: "Interaktiv 3D-visare",
+    },
+    description: {
+      en: "I built a browser tool for comparing filament colors before printing. Rotate a model, inspect individual parts and try different finishes. Files stay on your device.",
+      sv: "Jag byggde en 3D-visare för att jämföra filamentfärger före utskrift. Rotera modellen, granska enskilda delar och prova olika ytfinishar. Filerna stannar på din enhet.",
+    },
+    image: "/images/projects/mesh-to-form.png",
+    showFullImage: true,
+    alt: {
+      en: "Mesh to Form with a mint green trefoil model and color controls",
+      sv: "Mesh to Form med en mintgrön treklöverknut och färgval",
+    },
+    tech: ["TypeScript", "React", "WebGL", "Web Workers"],
+    live: "https://mesh.fryksten.dev/",
+    accent: "#6df9ce",
+  },
+  {
+    number: "02",
     title: "Fishing Diary",
     type: {
       en: "Collaborative mobile application",
@@ -20,7 +41,7 @@ export const featuredProjects = [
     accent: "#a8e1df",
   },
   {
-    number: "02",
+    number: "03",
     title: "AntFarm AI",
     type: {
       en: "Local AI simulation platform",
@@ -40,7 +61,7 @@ export const featuredProjects = [
     accent: "#dfc68a",
   },
   {
-    number: "03",
+    number: "04",
     title: "Dashlash",
     type: {
       en: "Single-player action RPG prototype",
@@ -60,7 +81,7 @@ export const featuredProjects = [
     accent: "#d2a6a8",
   },
   {
-    number: "04",
+    number: "05",
     title: "Zipp",
     type: {
       en: "Collaborative platform · Java / Web",

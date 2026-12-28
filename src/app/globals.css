@@ -540,7 +540,6 @@ em {
   display: block;
   background: var(--blue);
   height: 2px;
-  width: 25%;
   transition: transform 0.6s var(--ease);
 }
 .project-stack {
