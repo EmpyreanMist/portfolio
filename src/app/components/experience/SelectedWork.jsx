@@ -11,13 +11,18 @@ import { localize } from "../../data/copy";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const count = featuredProjects.length;
+const ordinal = (n) => String(n).padStart(2, "0");
+
 function ProjectLinks({ project }) {
   const { t } = useLanguage();
   return (
     <div className="project-links">
-      <a href={project.code} target="_blank" rel="noopener noreferrer">
-        {t.work[5]} <span>↗</span>
-      </a>
+      {project.code && (
+        <a href={project.code} target="_blank" rel="noopener noreferrer">
+          {t.work[5]} <span>↗</span>
+        </a>
+      )}
       {project.live && (
         <a href={project.live} target="_blank" rel="noopener noreferrer">
           {t.work[6]} <span>↗</span>
@@ -55,7 +60,7 @@ function ProjectPanel({ project, active, mobile = false }) {
     >
       <div className="project-copy">
         <div className="project-kicker">
-          <span>{project.number} / 04</span>
+          <span>{project.number} / {ordinal(count)}</span>
           <span>{localize(project.type, language)}</span>
         </div>
         <h3>{project.title}</h3>
@@ -76,6 +81,7 @@ function ProjectPanel({ project, active, mobile = false }) {
       >
         <div className="project-image">
           <Image
+            style={project.showFullImage ? { objectFit: "contain" } : undefined}
             src={project.image}
             alt={localize(project.alt, language)}
             fill
@@ -103,12 +109,12 @@ export default function SelectedWork() {
       const trigger = ScrollTrigger.create({
         trigger: stageRef.current,
         start: "top top",
-        end: () => `+=${window.innerHeight * 3.1}`,
+        end: () => `+=${window.innerHeight * (count - 1 + 0.1)}`,
         pin: true,
         scrub: 0.6,
         anticipatePin: 1,
         onUpdate: (self) =>
-          setActive(Math.min(3, Math.floor(self.progress * 4))),
+          setActive(Math.min(count - 1, Math.floor(self.progress * count))),
       });
       return () => trigger.kill();
     });
@@ -167,9 +173,9 @@ export default function SelectedWork() {
         <div className="work-rail">
           <span>{t.work[4]}</span>
           <div>
-            <span style={{ transform: `translateX(${active * 100}%)` }} />
+            <span style={{ width: `${100 / count}%`, transform: `translateX(${active * 100}%)` }} />
           </div>
-          <span>0{active + 1} / 04</span>
+          <span>{ordinal(active + 1)} / {ordinal(count)}</span>
         </div>
         <div className="project-stack">
           {featuredProjects.map((project, index) => (
@@ -198,7 +204,7 @@ export default function SelectedWork() {
         <div className="more-work-list">
           {otherProjects.map((project, index) => (
             <div className="more-work-row" key={project.title}>
-              <span>0{index + 5}</span>
+              <span>{ordinal(index + count + 1)}</span>
               <div>
                 <strong>{project.title}</strong>
                 <small>{localize(project.category, language)}</small>
