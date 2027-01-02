@@ -17,6 +17,7 @@ export const featuredProjects = [
       sv: "Mesh to Form med en mintgrön treklöverknut och färgval",
     },
     tech: ["TypeScript", "React", "WebGL", "Web Workers", "Supabase"],
+    code: "https://github.com/EmpyreanMist/mesh-to-form-showcase",
     demo: "https://mesh.fryksten.dev/demo",
     live: "https://mesh.fryksten.dev/",
     accent: "#6df9ce",
