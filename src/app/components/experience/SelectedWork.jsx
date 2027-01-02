@@ -15,7 +15,7 @@ const count = featuredProjects.length;
 const ordinal = (n) => String(n).padStart(2, "0");
 
 function ProjectLinks({ project }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   return (
     <div className="project-links">
       {project.code && (
@@ -25,7 +25,12 @@ function ProjectLinks({ project }) {
       )}
       {project.live && (
         <a href={project.live} target="_blank" rel="noopener noreferrer">
-          {t.work[6]} <span>↗</span>
+          {project.demo ? (language === "sv" ? "Testa live" : "Try live") : t.work[6]} <span>↗</span>
+        </a>
+      )}
+      {project.demo && (
+        <a href={project.demo} target="_blank" rel="noopener noreferrer">
+          {language === "sv" ? "Se demo" : "Watch demo"} <span aria-hidden="true">▷</span>
         </a>
       )}
     </div>

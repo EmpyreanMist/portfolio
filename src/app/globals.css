@@ -614,7 +614,8 @@ em {
 }
 .project-links {
   display: flex;
-  gap: 25px;
+  flex-wrap: wrap;
+  gap: 12px 25px;
 }
 .project-links a {
   font-size: 10px;
